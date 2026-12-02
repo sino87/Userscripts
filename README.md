@@ -1,0 +1,16 @@
+個人的に作ったユーザースクリプト集です。
+
+| スクリプト | 機能 |
+| --- | --- |
+| [Bluesky Link Card Helper](Bluesky%20LinkCard-Helper/) | URLカードの欠けている情報やサムネイルを補完 |
+| [Bluesky Tweaker](Bluesky%20Tweaker/) | プロフィール編集画面の調整、画像ズーム、動画のブラウザ内フルスクリーンなど |
+| [dアニメ 作品別OP/EDスキップ](dAnime%20per-title-skip/) | 作品ごとにOP/EDスキップを設定 |
+| [dアニメ共有ボタン](dAnime%20Share/) | エピソードをXへ共有・共有内容をコピー |
+| [Lemino Fix](Lemino%20fix/) | 一部の要素の幅・角丸・余白を調整 |
+| [Twitter Image Zoom](Twitter%20image-zoom/) | Twitterの画像をホイールでズーム・ドラッグで移動 |
+| [YouTube Force Double Columns](YouTube%20Force-Double-Columns/) | 動画ページの関連動画を横並びに表示 |
+| [YouTube List Stripper](YouTube%20List-Stripper/) | 再生リストから動画を開くとき、再生リスト情報を外して新しいタブで開く |
+| [YouTube Release Playlist Link](YouTube%20Release-Playlist/) | リリースタブに再生リスト全体へのリンクを追加 |
+| [YouTube Theater Mode Resizer](YouTube%20Theater-Mode-Resizer/) | シアターモードの動画の高さをドラッグで調整 |
+| [YouTube Vertical Chat](YouTube%20Vertical-Chat/) | ライブチャットを動画の下に配置 |
+| [ZOZOTOWN New Tab](ZOZOTOWN%20New-tab/) | 商品ページを新しいタブで開く |
