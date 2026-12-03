@@ -1,6 +1,6 @@
 dアニメストアで、動画再生終了後に **X(Twitter)への共有ボタン** と **共有内容をコピーするボタン** を表示します。
 
 <p>
-  <img width="49%" alt="再生ページの共有ボタン" src="https://github.com/user-attachments/assets/239ff445-99c6-420b-b2b2-bd04243720b9" />
-  <img width="49%" alt="エピソード一覧の共有ボタン" src="https://github.com/user-attachments/assets/15b19f76-4507-4ed3-aeaa-a1eb88ad42ad" />
+  <img width="49%" alt="再生ページの共有ボタン" src="530633223-239ff445-99c6-420b-b2b2-bd04243720b9.png" />
+  <img width="49%" alt="エピソード一覧の共有ボタン" src="534130320-15b19f76-4507-4ed3-aeaa-a1eb88ad42ad.png" />
 </p>
