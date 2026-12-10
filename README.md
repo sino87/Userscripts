@@ -7,6 +7,8 @@
 | [dアニメ 作品別OP/EDスキップ](dAnime%20per-title-skip/) | 作品ごとにOP/EDスキップを設定 |
 | [dアニメ共有ボタン](dAnime%20Share/) | エピソードをXへ共有・共有内容をコピー |
 | [Lemino Fix](Lemino%20fix/) | 一部の要素の幅・角丸・余白を調整 |
+| [Shinymas Audio Keeper](Shinymas%20Audio%20Keeper/) | シャニマスのウィンドウが非アクティブでも音声を再生 |
+| [StreetView-Fix-LowResolution](StreetView-Fix-LowResolution/) | Google ストリートビューの画像が粗くなる問題を回避 |
 | [Twitter Image Zoom](Twitter%20image-zoom/) | Twitterの画像をホイールでズーム・ドラッグで移動 |
 | [YouTube Force Double Columns](YouTube%20Force-Double-Columns/) | 動画ページの関連動画を横並びに表示 |
 | [YouTube List Stripper](YouTube%20List-Stripper/) | 再生リストから動画を開くとき、再生リスト情報を外して新しいタブで開く |
