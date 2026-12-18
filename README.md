@@ -4,6 +4,7 @@
 | --- | --- |
 | [Bluesky Link Card Helper](Bluesky%20LinkCard-Helper/) | URLカードの欠けている情報やサムネイルを補完 |
 | [Bluesky Tweaker](Bluesky%20Tweaker/) | プロフィール編集画面の調整、画像ズーム、動画のブラウザ内フルスクリーンなど |
+| [ChatGPT Link Cleaner](ChatGPT%20Link%20Cleaner/) | ChatGPTの回答や出典のリンクから `utm_source=chatgpt.com` を削除 |
 | [dアニメ 作品別OP/EDスキップ](dAnime%20per-title-skip/) | 作品ごとにOP/EDスキップを設定 |
 | [dアニメ共有ボタン](dAnime%20Share/) | エピソードをXへ共有・共有内容をコピー |
 | [Lemino Fix](Lemino%20fix/) | 一部の要素の幅・角丸・余白を調整 |
