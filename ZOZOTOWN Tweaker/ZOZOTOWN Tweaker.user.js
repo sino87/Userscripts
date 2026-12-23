@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ZOZOTOWN Tweaker
 // @namespace    https://greasyfork.org/ja/users/1492018-sino087
-// @version      1.0.0
+// @version      1.1.0
 // @description  ZOZOTOWNの商品ページを新しいタブで開き、PR商品を非表示にします。
 // @author       sino
 // @match        https://zozo.jp/*
