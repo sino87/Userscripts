@@ -5,6 +5,7 @@
 // @description  ZOZOTOWNで、商品ページを新しいタブで開くようにするスクリプト
 // @author       sino
 // @match        https://zozo.jp/*
+// @icon         https://zozo.jp/favicon.ico
 // @grant        none
 // ==/UserScript==
 

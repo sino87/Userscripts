@@ -6,6 +6,7 @@
 // @description       Resizes the profile edit modal, fixes banner proportions, adds highlight colors, enables image preview zoom, and adds in-page video fullscreen.
 // @description:ja    プロフィール編集モーダルのサイズ調整、バナー比率の修正、ハイライトカラー選択、画像プレビューのズーム、動画のブラウザ内フルスクリーン機能を追加します。
 // @match        https://bsky.app/*
+// @icon         https://web-cdn.bsky.app/static/favicon-32x32.png
 // @run-at       document-idle
 // @grant        none
 // @license      MIT

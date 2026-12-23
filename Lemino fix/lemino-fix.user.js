@@ -6,6 +6,7 @@
 // @author       sino
 // @license      MIT
 // @match        https://lemino.docomo.ne.jp/*
+// @icon         https://lemino.docomo.ne.jp/favicon.ico
 // @grant        GM_addStyle
 // ==/UserScript==
 
