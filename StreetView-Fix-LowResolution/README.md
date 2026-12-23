@@ -1,5 +1,7 @@
 # StreetView-Fix-LowResolution
 
+[日本語](./README.ja.md)
+
 A userscript to get sharper images when Google Street View looks blurry.
 
 ## Why this exists
