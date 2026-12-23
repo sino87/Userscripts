@@ -4,6 +4,7 @@
 // @version      1.1.0
 // @description  ZOZOTOWNの商品ページを新しいタブで開き、PR商品を非表示にします。
 // @author       sino
+// @license      MIT
 // @match        https://zozo.jp/*
 // @icon         https://zozo.jp/favicon.ico
 // @run-at       document-start
