@@ -1,5 +1,6 @@
 // ==UserScript==
 // @name         YouTube UI Enhancer
+// @name:ja      YouTube UI Enhancer
 // @namespace    https://greasyfork.org/ja/users/1492018-sino087
 // @version      1.0.0
 // @description  A script that lets you fine-tune YouTube's UI.
