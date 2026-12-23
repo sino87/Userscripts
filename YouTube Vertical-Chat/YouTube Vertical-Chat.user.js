@@ -2,7 +2,7 @@
 // @name         YouTube Vertical Chat
 // @name:ja      YouTube 縦配置チャット
 // @namespace    https://greasyfork.org/ja/users/1492018-sino087
-// @version      1.0.0
+// @version      1.0.1
 // @description  Place live chat below the video with a player button to switch layouts.
 // @description:ja  ライブチャットを動画の下に配置。動画内のボタンで通常配置と切り替えられます。
 // @author       sino
@@ -87,6 +87,43 @@
             width: 100% !important;
             max-width: none !important;
         }
+        ytd-watch-flexy[${ACTIVE}][split-scroll]:not([fullscreen]) {
+            --yvc-panel-width: 0px;
+            --yvc-side-menu-width: 0px;
+        }
+        ytd-watch-flexy[${ACTIVE}][split-scroll][show-fixed-side-menu]:not([fullscreen]) {
+            --yvc-side-menu-width: var(--ytd-watch-flexy-fixed-side-menu-width);
+        }
+        ytd-watch-flexy[${ACTIVE}][split-scroll]:not([fullscreen]):is([engagement-panel-expanded], [playlist-panel-expanded], [fixed-panel-watch-next]),
+        ytd-watch-flexy[${ACTIVE}][split-scroll]:not([fullscreen]):has(#secondary-inner > #related:not([hidden])) {
+            --yvc-panel-width: var(--ytd-watch-flexy-sidebar-width);
+        }
+        ytd-watch-flexy[${ACTIVE}][split-scroll]:not([fullscreen]) #columns {
+            padding-right: calc(var(--yvc-side-menu-width) + var(--yvc-panel-width)) !important;
+            overflow-x: clip;
+        }
+        ytd-watch-flexy[${ACTIVE}][split-scroll]:not([fullscreen]) #secondary {
+            position: fixed !important;
+            top: var(--ytd-masthead-height-accounting-for-hidden);
+            left: auto;
+            right: var(--yvc-side-menu-width);
+            width: var(--yvc-panel-width) !important;
+            height: calc(100vh - var(--ytd-masthead-height-accounting-for-hidden));
+            padding: 0 !important;
+            pointer-events: none;
+        }
+        ytd-watch-flexy[${ACTIVE}][split-scroll]:not([fullscreen]) #secondary-split-scroll-spacer,
+        ytd-watch-flexy[${ACTIVE}][split-scroll]:not([fullscreen]) #secondary::after {
+            display: none !important;
+        }
+        ytd-watch-flexy[${ACTIVE}][split-scroll]:not([fullscreen]) #secondary-inner {
+            width: 100% !important;
+            min-width: 0 !important;
+            height: 100%;
+            padding: 0 !important;
+            overflow-y: auto;
+            pointer-events: auto;
+        }
         ytd-watch-flexy[${ACTIVE}]:not([fullscreen]):not([full-bleed-player]) #player,
         ytd-watch-flexy[${ACTIVE}]:not([fullscreen]):not([full-bleed-player]) #player-container-outer,
         ytd-watch-flexy[${ACTIVE}]:not([fullscreen]):not([full-bleed-player]) #player-container-inner,
@@ -106,6 +143,7 @@
         }
         ytd-watch-flexy[${ACTIVE}]:not([fullscreen]) #chat-container {
             position: relative !important;
+            isolation: isolate;
             width: 100% !important;
             margin: 12px 0 0 !important;
         }
@@ -318,8 +356,8 @@
         const width = fullBleed ? player.clientWidth : primary.clientWidth;
         const playerRect = player.getBoundingClientRect();
         const chatRect = placement.container.getBoundingClientRect();
-        const gap = Math.max(0, chatRect.top - playerRect.bottom);
-        const available = Math.max(1, window.innerHeight - playerRect.top - window.scrollY - gap - 16);
+        const spaceOutsidePlayer = chatRect.top + window.scrollY - playerRect.height + 16;
+        const available = Math.max(1, window.innerHeight - spaceOutsidePlayer);
         const min = Math.min(120, available / 2);
         const chat = placement.container.querySelector('ytd-live-chat-frame#chat');
         const chatStyle = getComputedStyle(chat);
