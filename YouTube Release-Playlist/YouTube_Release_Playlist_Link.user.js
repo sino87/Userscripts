@@ -1,5 +1,6 @@
 // ==UserScript==
 // @name         YouTube Release Playlist Link
+// @name:ja      YouTube Release Playlist Link
 // @namespace    https://greasyfork.org/ja/users/1492018-sino87
 // @version      1.0.1
 // @description  Add a View full playlist link to each release on YouTube channel release tabs.
