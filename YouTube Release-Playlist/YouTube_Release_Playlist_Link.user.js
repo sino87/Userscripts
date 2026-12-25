@@ -8,6 +8,7 @@
 // @license      MIT
 // @icon         https://www.youtube.com/favicon.ico
 // @match        https://www.youtube.com/*
+// @noframes
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==
