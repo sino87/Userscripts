@@ -2,7 +2,7 @@
 // @name         Bluesky Link Card Helper
 // @name:ja      Bluesky URLカード補完
 // @namespace    https://greasyfork.org/ja/users/1492018-sino087
-// @version      1.0.0
+// @version      1.1.0
 // @description  Recover missing Bluesky link-card metadata and thumbnails.
 // @description:ja BlueskyのURLカードで欠けているメタデータとサムネイルを補完します。
 // @author       sino
