@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Release Playlist Link
 // @namespace    https://greasyfork.org/ja/users/1492018-sino87
-// @version      1.0.0
+// @version      1.0.1
 // @description  Add a View full playlist link to each release on YouTube channel release tabs.
 // @description:ja YouTubeのチャンネルのリリースタブで、各リリースに「再生リストの全体を見る」リンクを追加します。
 // @author       sino
