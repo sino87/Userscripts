@@ -2,7 +2,7 @@
 // @name         YouTube Vertical Chat
 // @name:ja      YouTube 縦配置チャット
 // @namespace    https://greasyfork.org/ja/users/1492018-sino087
-// @version      1.0.1
+// @version      1.0.2
 // @description  Place live chat below the video with a player button to switch layouts.
 // @description:ja  ライブチャットを動画の下に配置。動画内のボタンで通常配置と切り替えられます。
 // @author       sino
@@ -49,6 +49,7 @@
     let pending = false;
     let navigating = false;
     let playerSize = '';
+    let controlsPlayer = null;
     let split = null;
     let drag = null;
 
@@ -62,6 +63,18 @@
         }
         #${BUTTON_ID}[aria-pressed="true"] svg {
             color: #ff4e45;
+        }
+        ytd-watch-flexy:not([fullscreen]) #movie_player > #${BUTTON_ID} {
+            display: grid;
+            place-items: center;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 40px;
+            height: 40px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 6px;
         }
         ytd-watch-flexy[fullscreen] #${BUTTON_ID} {
             display: none;
@@ -210,6 +223,7 @@
     const sizeObserver = new ResizeObserver(schedule);
     const languageObserver = new MutationObserver(schedule);
     const watchObserver = new MutationObserver(schedule);
+    const controlsObserver = new MutationObserver(schedule);
     const structureObserver = new MutationObserver(records => {
         if (records.some(record => [...record.addedNodes, ...record.removedNodes].some(node =>
             node instanceof Element && (node.matches(STRUCTURE) || node.querySelector(STRUCTURE))
@@ -255,6 +269,8 @@
 
     function resetWatch() {
         watchObserver.disconnect();
+        controlsObserver.disconnect();
+        controlsPlayer = null;
         sizeObserver.disconnect();
         restoreChat();
         if (!watch) return;
@@ -286,6 +302,29 @@
             schedule();
         });
         return button;
+    }
+
+    function updateButton(messages) {
+        const player = watch.querySelector('#movie_player');
+        if (controlsPlayer !== player) {
+            controlsObserver.disconnect();
+            controlsPlayer = player;
+            if (player) controlsObserver.observe(player, { attributes: true, attributeFilter: ['class'] });
+        }
+        const theaterButton = player?.querySelector('.ytp-size-button');
+        const floating = player?.classList.contains('ytp-hide-controls');
+        let button = watch.querySelector(`#${BUTTON_ID}`);
+        if (!button && (floating || theaterButton)) button = createButton();
+        if (!button) return;
+        if (floating) {
+            if (button.parentElement !== player) player.append(button);
+        } else if (theaterButton && button.nextElementSibling !== theaterButton) {
+            theaterButton.before(button);
+        }
+        const label = enabled ? messages.normalLayout : messages.verticalLayout;
+        button.title = label;
+        button.setAttribute('aria-label', label);
+        button.setAttribute('aria-pressed', String(enabled));
     }
 
     function setPlayerHeight(height) {
@@ -404,31 +443,18 @@
         const container = chat?.closest('#chat-container');
         const primary = watch.querySelector('#primary-inner');
         const below = primary?.querySelector(':scope > #below');
-        const theaterButton = watch.querySelector('.ytp-size-button');
         if (placement && placement.container !== container) restoreChat();
         if (placement && container.parentElement !== primary) {
             container.before(placement.anchor);
         }
 
-        let button = watch.querySelector(`#${BUTTON_ID}`);
         if (!container || !primary || !below) {
             restoreChat();
             watch.removeAttribute(ACTIVE);
-            button?.remove();
+            watch.querySelector(`#${BUTTON_ID}`)?.remove();
             return;
         }
-        if (theaterButton && !button) {
-            button = createButton();
-        }
-        if (theaterButton && button.nextElementSibling !== theaterButton) {
-            theaterButton.before(button);
-        }
-        if (button) {
-            const label = enabled ? messages.normalLayout : messages.verticalLayout;
-            button.title = label;
-            button.setAttribute('aria-label', label);
-            button.setAttribute('aria-pressed', String(enabled));
-        }
+        updateButton(messages);
 
         const active = enabled && !watch.hasAttribute('fullscreen');
         watch.toggleAttribute(ACTIVE, active);
